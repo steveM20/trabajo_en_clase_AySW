@@ -1,0 +1,16 @@
+BaseDeDatos
+-----------
+PracticaWebApiNet10Db
+Id|Nombre|Telefono|Activo
+--|------|--------|------
+1|Distribuidora La Costa|0991234567|1
+MigrationId|ProductVersion
+-----------|--------------
+20261113034511_Inicial|10.0.14
+20261113162853_AgregarProveedores|10.0.14
+Columna|Tipo|Longitud|PermiteNull|IdentityAutoincremental
+-------|----|--------|-----------|-----------------------
+Id|int|4|0|1
+Nombre|nvarchar|100|0|0
+Telefono|nvarchar|20|1|0
+Activo|bit|1|0|0
