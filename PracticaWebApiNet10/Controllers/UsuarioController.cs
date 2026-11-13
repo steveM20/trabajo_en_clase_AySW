@@ -29,15 +29,16 @@ public class UsuarioController : ControllerBase
     //}
 
     [HttpGet]
-    public List<Usuario> ObtenerTodos()
+    public async Task<ActionResult<List<Usuario>>> ObtenerTodos()
     {
-        return _usuarioRepositorio.ObtenerTodos();
+        var usuarios = await _usuarioRepositorio.ObtenerTodosAsync();
+        return Ok(usuarios);
     }
 
     [HttpGet("{id}")]
-    public ActionResult<Usuario> ObtenerPorId(int id)
+    public async Task<ActionResult<Usuario>> ObtenerPorId(int id)
     {
-        var producto = _usuarioRepositorio.ObtenerPorId(id);
+        var producto = await _usuarioRepositorio.ObtenerPorIdAsync(id);
 
         if (producto == null)
         {
@@ -49,17 +50,18 @@ public class UsuarioController : ControllerBase
 
     [Authorize(Roles = "Admin")]
     [HttpPost]
-    public ActionResult Agregar([FromBody] Usuario usuario)
+    public async Task<ActionResult> Agregar([FromBody] Usuario usuario)
     {
-        _usuarioRepositorio.Agregar(usuario);
+        await _usuarioRepositorio.AgregarAsync(usuario);
         return CreatedAtAction(nameof(ObtenerPorId), new { id = usuario.Id }, usuario);
     }
 
     [Authorize(Roles = "Admin")]
     [HttpPut("{id}")]
-    public IActionResult Actualizar(int id, [FromBody] Usuario usuario)
+    public async Task<IActionResult> Actualizar(int id, [FromBody] Usuario usuario)
     {
-        if (!_usuarioRepositorio.Actualizar(id, usuario))
+        usuario.Id = id;
+        if (!await _usuarioRepositorio.ActualizarAsync(usuario))
         {
             return NotFound();
         }
@@ -69,9 +71,9 @@ public class UsuarioController : ControllerBase
 
     [Authorize(Roles = "Admin")]
     [HttpDelete("{id}")]
-    public IActionResult Eliminar(int id)
+    public async Task<IActionResult> Eliminar(int id)
     {
-        if (!_usuarioRepositorio.Eliminar(id))
+        if (!await _usuarioRepositorio.EliminarAsync(id))
         {
             return NotFound();
         }

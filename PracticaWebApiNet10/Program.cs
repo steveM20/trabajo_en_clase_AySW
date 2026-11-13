@@ -1,4 +1,6 @@
 using PracticaWebApiNet10.Repositories;
+using PracticaWebApiNet10.Data;
+using Microsoft.EntityFrameworkCore;
 using System.Text;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.IdentityModel.Tokens;
@@ -9,7 +11,9 @@ var builder = WebApplication.CreateBuilder(args);
 // Add services to the container.
 
 builder.Services.AddControllers();
-builder.Services.AddSingleton<UsuarioRepositorio>();
+builder.Services.AddDbContext<PracticaDbContext>(options =>
+    options.UseSqlServer(builder.Configuration.GetConnectionString("PracticaDb")));
+builder.Services.AddScoped<UsuarioRepositorio>();
 
 var jwt = builder.Configuration.GetSection("Jwt");
 var claveJwt = jwt["Key"]

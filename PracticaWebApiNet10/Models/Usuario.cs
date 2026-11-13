@@ -3,9 +3,9 @@
     public class Usuario
     {
         public int Id { get; set; }
-        public string Name { get; set; }
-        public string Email { get; set; }
-        public string Password { get; set; }
+        public string Name { get; set; } = string.Empty;
+        public string Email { get; set; } = string.Empty;
+        public string Password { get; set; } = string.Empty;
 
         // La clase Usuario esta en la carpeta Models debido a que representa un modelo de datos que se utiliza en la aplicación para representar a un usuario.
         // Los modelos de datos son clases que definen la estructura de los datos que se utilizan en la aplicación, y se utilizan para transferir datos entre diferentes capas de la aplicación,
