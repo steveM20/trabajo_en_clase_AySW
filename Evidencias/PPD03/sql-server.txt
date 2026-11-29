@@ -1,0 +1,12 @@
+BaseDeDatos
+-----------
+PracticaWebApiNet10Db
+Id|Nombre|Telefono|Activo
+--|------|--------|------
+1|Distribuidora La Costa|0991234567|1
+2|Distribuidora La Costa|0991234567|1
+MigrationId
+-----------
+20261113034511_Inicial
+20261113162853_AgregarProveedores
+20261116123147_AgregarIdentity

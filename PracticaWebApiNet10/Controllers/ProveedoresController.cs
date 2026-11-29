@@ -1,6 +1,6 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using PracticaWebApiNet10.Data;
+using PracticaWebApiNet10.Interfaces;
 using PracticaWebApiNet10.Models;
 
 namespace PracticaWebApiNet10.Controllers;
@@ -9,20 +9,19 @@ namespace PracticaWebApiNet10.Controllers;
 [Route("api/[controller]")]
 public class ProveedoresController : ControllerBase
 {
-    private readonly PracticaDbContext _context;
+    private readonly IProveedorService _service;
 
-    public ProveedoresController(PracticaDbContext context)
+    public ProveedoresController(IProveedorService service)
     {
-        _context = context;
+        _service = service;
     }
 
     [HttpPost]
     [Authorize(Roles = "Admin")]
     public async Task<ActionResult> Agregar([FromBody] Proveedor proveedor)
     {
-        _context.Proveedores.Add(proveedor);
-        await _context.SaveChangesAsync();
+        var creado = await _service.CrearProveedorAsync(proveedor);
 
-        return CreatedAtAction(nameof(Agregar), new { id = proveedor.Id }, proveedor);
+        return CreatedAtAction(nameof(Agregar), new { id = creado.Id }, creado);
     }
 }

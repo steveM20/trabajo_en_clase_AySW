@@ -1,0 +1,43 @@
+PPD03 - Arquitectura en capas, interfaces y persistencia
+Fecha de la prueba: 28 de noviembre de 2026 (America/Bogota).
+
+Proyecto: PracticaWebApiNet10, ASP.NET Core .NET 10.
+Adaptaciones: se conserva PracticaDbContext y la base PracticaWebApiNet10Db.
+El login utiliza Identity; la contraseña del Admin se obtiene de User Secrets.
+No se usa la contraseña fija 1234 del ejemplo anterior a Identity.
+
+Recorrido implementado:
+ProveedoresController -> IProveedorService / ProveedorService
+-> IProveedorRepository / ProveedorRepository -> PracticaDbContext -> SQL Server.
+
+Prueba en Swagger (captura adjunta: swagger-201.jpg):
+1. POST /api/Auth/login con la cuenta admin configurada en Identity: 200, rol Admin.
+2. Authorize con el JWT recibido.
+3. POST http://localhost:5089/api/Proveedores con:
+   {"nombre":"Distribuidora La Costa","telefono":"0991234567","activo":true}
+4. Respuesta HTTP 201:
+   {"id":2,"nombre":"Distribuidora La Costa","telefono":"0991234567","activo":true}
+   Location: http://localhost:5089/api/Proveedores?id=2
+
+El Id 2 fue asignado por SQL Server. El registro 1 ya existía y se conservó.
+La API de esta prueba se ejecutó en el puerto 5089 para no ocupar el puerto habitual.
+
+Persistencia:
+La consulta de dbo.Proveedores se incluye en sql-server.txt.
+Después de detener la API se verificaron GetAllAsync, GetByIdAsync(2) y la
+consulta de un Id inexistente mediante ProveedorService y ProveedorRepository
+contra la misma base de datos. Las tres consultas dieron el resultado esperado.
+
+Autorización:
+- POST sin token: 401.
+- POST con rol Usuario (cliente1): 403.
+- POST con rol Admin: 201, como muestra la captura.
+- Swagger conserva un único endpoint de Proveedores: POST /api/Proveedores.
+
+Compilación: dotnet build --no-restore, 0 errores.
+Persisten las advertencias preexistentes NU1902 y NU1903 de la dependencia
+transitiva System.Security.Cryptography.Pkcs 9.0.11 (gravedad moderada y alta).
+Los paquetes anteriores se conservaron; no se añadieron actualizaciones ajenas
+al ejercicio. Los comentarios existentes y el README se conservaron.
+
+No se incluyen JWT ni valores de User Secrets en esta evidencia.

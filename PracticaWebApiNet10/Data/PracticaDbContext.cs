@@ -1,9 +1,10 @@
 using Microsoft.EntityFrameworkCore;
+using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using PracticaWebApiNet10.Models;
 
 namespace PracticaWebApiNet10.Data;
 
-public class PracticaDbContext : DbContext
+public class PracticaDbContext : IdentityDbContext<ApplicationUser>
 {
     public PracticaDbContext(DbContextOptions<PracticaDbContext> options)
         : base(options)
@@ -15,6 +16,8 @@ public class PracticaDbContext : DbContext
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
+        base.OnModelCreating(modelBuilder);
+
         modelBuilder.Entity<Usuario>(entity =>
         {
             entity.Property(u => u.Name).HasMaxLength(100);
